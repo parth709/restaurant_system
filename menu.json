@@ -23,5 +23,5 @@
   { "id": "margherita-pizza", "section": "Mains", "name": "Margherita Pizza", "price": 299, "photo": "margherita-pizza.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }, { "name": "Olives", "price": 40 }] },
   { "id": "veg-burger", "section": "Mains", "name": "Veg Burger", "price": 149, "photo": "veg-burger.jpg", "ingredients": ["Onion", "Tomato", "Lettuce"], "toppings": [{ "name": "Cheese slice", "price": 25 }] },
   { "id": "pasta", "section": "Mains", "name": "Pasta", "price": 219, "photo": "pasta.jpg", "ingredients": ["Basil"], "toppings": [{ "name": "Extra cheese", "price": 60 }] },
-  { "id": "cold-coffee", "section": "Drinks", "name": "Cold Coffee", "price": 129, "photo": "cold-coffee.jpg", "ingredients": ["Sugar"], "toppings": [{ "name": "Ice cream", "price": 40 }] }
+  { "id": "cold-coffee", "section": "Drinks", "name": "Cold Coffee", "price": 20, "photo": "cold-coffee.jpg", "ingredients": ["Sugar"], "toppings": [{ "name": "Ice cream", "price": 40 }] }
 ]
