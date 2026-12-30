@@ -1,0 +1,9 @@
+data/
+test/
+.git/
+*.bat
+*.sh
+*.log
+*.md
+.DS_Store
+Thumbs.db

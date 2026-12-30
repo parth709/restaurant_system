@@ -1,0 +1,9 @@
+# Never commit orders, table QR keys, Staff PIN, or webhook secrets
+data/
+*.tmp
+*.log
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
