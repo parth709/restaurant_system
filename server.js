@@ -2,7 +2,7 @@
 //   node server.js          only this computer can open it
 //   node server.js --wifi   phones on the same Wi-Fi can open it too
 // Change settings.json and menu.json. Orders and the staff PIN are kept in the data folder.
-import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import dgram from "node:dgram";
 import http from "node:http";
@@ -28,8 +28,11 @@ if (new Set(menu.map((d) => d.id)).size !== menu.length) { console.error("\n  me
 mkdirSync(DATA, { recursive: true });
 const FILE = path.join(DATA, "orders.json");
 const secret = (n = 12) => randomBytes(n).toString("base64url");
-const db = existsSync(FILE) ? readJson(FILE) : { pin: String(randomInt(100000, 1000000)), webhookSecret: secret(24), nextNumber: Math.max(1, Math.floor(settings.firstOrderNumber) || 1), tables: {}, orders: [], calls: [], soldOut: [], offers: {}, outbox: [] };
-for (let n = 1; n <= TABLES; n++) db.tables[n] ??= { key: secret(), visit: randomUUID() };
+const stableKey = (n) => (process.env.QR_SEED ? createHmac("sha256", process.env.QR_SEED).update(`table:${n}`).digest("base64url").slice(0, 16) : secret());
+const envPin = /^\d{4,12}$/.test(process.env.STAFF_PIN || "") ? process.env.STAFF_PIN : "";
+const db = existsSync(FILE) ? readJson(FILE) : { pin: envPin || String(randomInt(100000, 1000000)), webhookSecret: secret(24), nextNumber: Math.max(1, Math.floor(settings.firstOrderNumber) || 1), tables: {}, orders: [], calls: [], soldOut: [], offers: {}, outbox: [] };
+if (envPin) db.pin = envPin;
+for (let n = 1; n <= TABLES; n++) db.tables[n] ??= { key: stableKey(n), visit: randomUUID() };
 const save = () => { const tmp = `${FILE}.tmp`; writeFileSync(tmp, JSON.stringify(db)); renameSync(tmp, FILE); };
 save();
 const changed = () => { save(); for (const s of streams) s.write("data: changed\n\n"); };

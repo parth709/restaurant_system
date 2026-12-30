@@ -2,16 +2,14 @@ services:
   - type: web
     name: alrahim-ordering
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: echo ready
     startCommand: npm run wifi
     healthCheckPath: /api/shop
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: alrahim-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: STAFF_PIN
+        sync: false
+      - key: QR_SEED
+        generateValue: true
